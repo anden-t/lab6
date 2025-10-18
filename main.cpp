@@ -13,16 +13,11 @@ int main() {
     CImg<unsigned char> image1;
     image1.load("../test_images/3.jpg");
 
-    CImg<unsigned char> image2(image1.width() * 2, image1.height() * 2, 1, 3);
-    CImg<unsigned char> image3(image1.width(), image1.height(), 1, 3);
-    CImg<unsigned char> image4(image1.width(), image1.height(), 1, 3);
-
     int c = 0;
     int f = 0;
 
     double a = 1;
     double e = 1;
-    cout << "Холст для преобразованного изображения увеличен в два раза, чтобы можно было увеличивать масштаб изображения\n";
     cout << "Введите длину переноса по оси Х: ";
     cin >> c;
     cout << "Введите длину переноса по оси Y: ";
@@ -32,6 +27,9 @@ int main() {
     cout << "Введите новый масштаб по оси Y (от 0 до 2, иначе изображение будет обрезано): ";
     cin >> e;
 
+    CImg<unsigned char> image2((image1.width() + c) * a, (image1.height() + f) * e, 1, 3);
+    CImg<unsigned char> image3(image1.width(), image1.height(), 1, 3);
+    CImg<unsigned char> image4(image1.width(), image1.height(), 1, 3);
     
     for (size_t y = 0; y < image1.height(); y++)
     {
